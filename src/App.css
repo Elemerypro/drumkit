@@ -1,0 +1,34 @@
+.keys {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  gap: 1rem;
+}
+
+.key {
+  border: 0.2rem solid black;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  font-size: 1.5rem;
+  transition: all 0.07s ease;
+  width: 80px;
+  background: white;
+}
+
+.key.playing {
+  transform: scale(1.1);
+  border-color: #ffc600;
+  box-shadow: 0 0 10px #ffc600;
+}
+
+kbd {
+  display: block;
+  font-size: 2rem;
+}
+
+.sound {
+  font-size: 0.8rem;
+  color: gray;
+}
