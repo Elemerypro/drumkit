@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Project from './../Project'
 
 import Clap from '../../sounds/clap.wav'
@@ -25,14 +25,30 @@ const Keys = () => {
     { code: "KeyL", letter: "L", sound: Tink, name: "Tink" },
   ]);
 
+  function makeSound(KeyCode) {
+    const newSound = Key.find((k) => k.code === KeyCode);
+    if (newSound) {
+      new Audio(newSound.sound).play();
+    }
+  }
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      makeSound(e.code);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+
   return (<>
     <h2 className='text-center font-extrabold text-6xl p-10'>Drum kit</h2>
     <div className='container'>
       <div className="row">
         <div className='flex justify-center ms-52 mt-60 mx-auto'>
-           {Key.map((keysDetails) => <Project keysDetails={keysDetails} />)}
+          {Key.map((keysDetails) => <Project keysDetails={keysDetails} makeSound={makeSound} />)}
         </div>
-       
+
       </div>
 
     </div>
